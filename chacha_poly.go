@@ -21,6 +21,7 @@
 package wolfSSL
 
 // #include <wolfssl/options.h>
+// #include <wolfssl/wolfcrypt/error-crypt.h>
 // #include <wolfssl/wolfcrypt/chacha20_poly1305.h>
 // #ifndef HAVE_CHACHA
 // #define CHACHA20_POLY1305_AEAD_KEYSIZE 1

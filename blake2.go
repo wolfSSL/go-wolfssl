@@ -21,6 +21,7 @@
 package wolfSSL
 
 // #include <wolfssl/options.h>
+// #include <wolfssl/wolfcrypt/error-crypt.h>
 // #include <wolfssl/wolfcrypt/hash.h>
 // #include <wolfssl/wolfcrypt/blake2.h>
 // #ifndef HAVE_BLAKE2S

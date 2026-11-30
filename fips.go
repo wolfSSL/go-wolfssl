@@ -22,6 +22,7 @@ package wolfSSL
 
 // #include <wolfssl/options.h>
 // #include <wolfssl/wolfcrypt/types.h>
+// #include <wolfssl/wolfcrypt/error-crypt.h>
 // #include <wolfssl/wolfcrypt/random.h>
 // #include <wolfssl/wolfcrypt/fips_test.h>
 // #ifndef WC_RNG_SEED_CB

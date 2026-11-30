@@ -22,6 +22,7 @@ package wolfSSL
 
 // #include <stdlib.h>
 // #include <wolfssl/options.h>
+// #include <wolfssl/wolfcrypt/error-crypt.h>
 // #include <wolfssl/wolfcrypt/rsa.h>
 // #include <wolfssl/wolfcrypt/asn_public.h>
 // #include <wolfssl/wolfcrypt/hash.h>

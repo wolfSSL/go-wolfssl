@@ -21,6 +21,7 @@
 package wolfSSL
 
 // #include <wolfssl/options.h>
+// #include <wolfssl/wolfcrypt/error-crypt.h>
 // #include <wolfssl/wolfcrypt/curve25519.h>
 // #include <wolfssl/wolfcrypt/random.h>
 // #ifndef HAVE_CURVE25519

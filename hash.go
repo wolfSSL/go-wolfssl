@@ -21,6 +21,7 @@
 package wolfSSL
 
 // #include <wolfssl/options.h>
+// #include <wolfssl/wolfcrypt/error-crypt.h>
 // #include <wolfssl/wolfcrypt/hash.h>
 // #ifdef NO_MD5
 // #define WC_MD5_DIGEST_SIZE 1

@@ -117,6 +117,11 @@ package wolfSSL
 // static int wolfx509_asn1_time_print(const WOLFSSL_ASN1_TIME* t, char* out, int outSz) { (void)t; (void)out; (void)outSz; return 0; }
 // char* wolfSSL_X509_NAME_oneline(WOLFSSL_X509_NAME* name, char* in, int sz) { (void)name; (void)in; (void)sz; return NULL; }
 // static int wolfx509_name_get_text_by_nid(WOLFSSL_X509_NAME* name, int nid, char* out, int outSz) { (void)name; (void)nid; (void)out; (void)outSz; return 0; }
+// /* asn.h has no NID_* without OPENSSL_EXTRA; the stub above ignores them. */
+// #define NID_commonName             14
+// #define NID_countryName            6
+// #define NID_organizationName       10
+// #define NID_organizationalUnitName 11
 // char* wolfSSL_X509_get_subjectCN(WOLFSSL_X509* x) { (void)x; return NULL; }
 // static int wolfx509_get_serial_bytes(WOLFSSL_X509* x, unsigned char* out, int outSz) { (void)x; (void)out; (void)outSz; return 0; }
 // static int wolfx509_get_authority_key_id(WOLFSSL_X509* x, unsigned char* out, int outSz) { (void)x; (void)out; (void)outSz; return 0; }
@@ -440,12 +445,12 @@ func WolfSSL_X509_NAME_get_text_by_NID(name *WOLFSSL_X509_NAME, nid int) string 
 	return string(buf[:got])
 }
 
-// NIDs we need. Values from wolfSSL's oid_sum.h / objects.h.
+// NIDs we need, taken from wolfssl/wolfcrypt/asn.h.
 const (
-	NID_commonName     = 13
-	NID_countryName    = 14
-	NID_organizationName = 17
-	NID_organizationalUnitName = 18
+	NID_commonName             = C.NID_commonName
+	NID_countryName            = C.NID_countryName
+	NID_organizationName       = C.NID_organizationName
+	NID_organizationalUnitName = C.NID_organizationalUnitName
 )
 
 // WolfSSL_X509_get_subjectCN returns the CN from the cert subject, or "".

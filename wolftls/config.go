@@ -165,6 +165,15 @@ type Config struct {
 	// NextProtos is a list of supported application-level protocols for ALPN
 	// negotiation, in order of preference. Each entry must be 1-255 bytes
 	// and must not contain ',' or NUL, or the handshake is rejected.
+	//
+	// If the client sends ALPN and shares no protocol with the server, the
+	// server fails the handshake with a fatal no_application_protocol alert
+	// (RFC 7301 section 3.2).
+	//
+	// wolftls does not support HTTP/2, so a server behind net/http should
+	// list only "http/1.1", never "h2". If "h2" is negotiated, the client
+	// speaks HTTP/2 while net/http answers in HTTP/1.1, and the connection
+	// breaks after the handshake.
 	NextProtos []string
 
 	// MinVersion is the minimum TLS version to accept.

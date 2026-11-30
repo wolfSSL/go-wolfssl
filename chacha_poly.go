@@ -34,7 +34,7 @@ package wolfSSL
 //                 byte* inPlaintext, word32 inPlaintextLen,
 //                byte* outCiphertext,
 //                byte outAuthTag[CHACHA20_POLY1305_AEAD_AUTHTAG_SIZE]) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // int wc_ChaCha20Poly1305_Decrypt(
 //                 byte inKey[CHACHA20_POLY1305_AEAD_KEYSIZE],
@@ -43,7 +43,7 @@ package wolfSSL
 //                 byte* inCiphertext, word32 inCiphertextLen,
 //                 byte inAuthTag[CHACHA20_POLY1305_AEAD_AUTHTAG_SIZE],
 //                byte* outPlaintext) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // #endif
 // #ifndef HAVE_XCHACHA
@@ -53,7 +53,7 @@ package wolfSSL
 //    const byte *ad, size_t ad_len,
 //    const byte *nonce, size_t nonce_len,
 //    const byte *key, size_t key_len) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // int wc_XChaCha20Poly1305_Decrypt(
 //    byte *dst, size_t dst_space,
@@ -61,7 +61,7 @@ package wolfSSL
 //    const byte *ad, size_t ad_len,
 //    const byte *nonce, size_t nonce_len,
 //    const byte *key, size_t key_len) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // #endif
 import "C"

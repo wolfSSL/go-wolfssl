@@ -53,7 +53,7 @@ package wolfSSL
 // #ifdef NO_PSK
 // typedef unsigned int (*pskCb)();
 // int wolfSSL_CTX_use_psk_identity_hint(WOLFSSL_CTX* ctx, const char* hint) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // void wolfSSL_CTX_set_psk_server_callback(WOLFSSL_CTX* ctx, pskCb cb) {}
 // void wolfSSL_CTX_set_psk_client_callback(WOLFSSL_CTX* ctx, pskCb cb) {}
@@ -71,7 +71,7 @@ package wolfSSL
 //      return NULL;
 // }
 // int wolfSSL_dtls_free_peer(void* addr) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // #endif
 // #ifndef WOLFSSL_DTLS13
@@ -89,10 +89,10 @@ package wolfSSL
 // #endif
 // #if !defined(OPENSSL_EXTRA)
 // int wolfSSL_CTX_set_min_proto_version(WOLFSSL_CTX* ctx, int v) {
-//      (void)ctx; (void)v; return -174;
+//      (void)ctx; (void)v; return NOT_COMPILED_IN;
 // }
 // int wolfSSL_CTX_set_max_proto_version(WOLFSSL_CTX* ctx, int v) {
-//      (void)ctx; (void)v; return -174;
+//      (void)ctx; (void)v; return NOT_COMPILED_IN;
 // }
 // #endif
 // #ifndef SESSION_CERTS
@@ -117,18 +117,18 @@ package wolfSSL
 // int wolfSSL_UseALPN(WOLFSSL* ssl, char* protocol_name_list,
 //                     unsigned int protocol_name_listSz, unsigned char options) {
 //      (void)ssl; (void)protocol_name_list; (void)protocol_name_listSz;
-//      (void)options; return -174;
+//      (void)options; return NOT_COMPILED_IN;
 // }
 // int wolfSSL_ALPN_GetProtocol(WOLFSSL* ssl, char** protocol_name,
 //                              unsigned short* size) {
-//      (void)ssl; (void)protocol_name; (void)size; return -174;
+//      (void)ssl; (void)protocol_name; (void)size; return NOT_COMPILED_IN;
 // }
 // int wolfSSL_ALPN_GetPeerProtocol(WOLFSSL* ssl, char** list,
 //                                  unsigned short* listSz) {
-//      (void)ssl; (void)list; (void)listSz; return -174;
+//      (void)ssl; (void)list; (void)listSz; return NOT_COMPILED_IN;
 // }
 // int wolfSSL_ALPN_FreePeerProtocol(WOLFSSL* ssl, char** list) {
-//      (void)ssl; (void)list; return -174;
+//      (void)ssl; (void)list; return NOT_COMPILED_IN;
 // }
 // #endif
 import "C"

@@ -27,7 +27,7 @@ package wolfSSL
 // #ifndef WC_RNG_SEED_CB
 // typedef int (*wc_RngSeed_Cb)(OS_Seed* os, byte* seed, word32 sz);
 // int wc_SetSeed_Cb(wc_RngSeed_Cb cb) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // #endif
 // #ifdef HAVE_FIPS
@@ -52,13 +52,13 @@ package wolfSSL
 // }
 // #else
 // int WC_PRIVATE_KEY_LOCK(void) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // int WC_PRIVATE_KEY_UNLOCK(void) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // int wc_RunAllCast_fips(void) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // void wc_SetDefaultFips_Cb(void) {
 // 	return;
@@ -116,7 +116,7 @@ func init() {
     Wc_SetDefaultFips_Cb()
     Wc_SetDefaultSeed_Cb()
 
-    if ret := Wc_RunAllCast_fips(); ret != 0 && ret != -174 {
+    if ret := Wc_RunAllCast_fips(); ret != 0 && ret != int(C.NOT_COMPILED_IN) {
         panic(fmt.Sprintf("wolfSSL: wc_RunAllCast_fips failed: %d CAST(s) failed", ret))
     }
 }

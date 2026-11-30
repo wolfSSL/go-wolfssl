@@ -27,41 +27,41 @@ package wolfSSL
 // typedef struct curve25519_key {} curve25519_key;
 // #define EC25519_LITTLE_ENDIAN 1
 // int wc_curve25519_init(curve25519_key* key) {
-//     return -174;
+//     return NOT_COMPILED_IN;
 // }
 // void wc_curve25519_free(curve25519_key* key)  {
 //     return;
 // }
 // int wc_curve25519_import_private(const byte* priv, word32 privSz, curve25519_key* key) {
-//     return -174;
+//     return NOT_COMPILED_IN;
 // }
 // int wc_curve25519_import_public(const byte* in, word32 inLen, curve25519_key* key) {
-//     return -174;
+//     return NOT_COMPILED_IN;
 // }
 // int wc_curve25519_export_private_raw(curve25519_key* key, byte* out, word32* outLen) {
-//     return -174;
+//     return NOT_COMPILED_IN;
 // }
 // int wc_curve25519_make_key(WC_RNG* rng, int keysize, curve25519_key* key) {
-//     return -174;
+//     return NOT_COMPILED_IN;
 // }
 // int wc_curve25519_make_priv(WC_RNG* rng, int keysize, byte* priv) {
-//     return -174;
+//     return NOT_COMPILED_IN;
 // }
 // int wc_curve25519_make_pub(int public_size, byte* pub, int private_size, byte* priv) {
-//     return -174;
+//     return NOT_COMPILED_IN;
 // }
 // int wc_curve25519_shared_secret_ex(curve25519_key* private_key,
 //                                   curve25519_key* public_key,
 //                                   byte* out, word32* outlen, int endian) {
-//     return -174;
+//     return NOT_COMPILED_IN;
 // }
 // int wc_curve25519_import_private_ex(const byte* priv, word32 privSz,
 //                                     curve25519_key* key, int endian) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // int wc_curve25519_import_public_ex(const byte* in, word32 inLen,
 //                                    curve25519_key* key, int endian) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // #endif
 import "C"

@@ -28,42 +28,42 @@ package wolfSSL
 // #include <wolfssl/wolfcrypt/types.h>
 // #ifdef NO_RSA
 // typedef struct RsaKey {} RsaKey;
-// int wc_InitRsaKey(RsaKey* key, void* heap) { (void)key; (void)heap; return -174; }
-// int wc_FreeRsaKey(RsaKey* key)             { (void)key; return -174; }
+// int wc_InitRsaKey(RsaKey* key, void* heap) { (void)key; (void)heap; return NOT_COMPILED_IN; }
+// int wc_FreeRsaKey(RsaKey* key)             { (void)key; return NOT_COMPILED_IN; }
 // int wc_RsaPublicKeyDecodeRaw(const byte* n, word32 nSz,
 //                              const byte* e, word32 eSz, RsaKey* key) {
-//     (void)n; (void)nSz; (void)e; (void)eSz; (void)key; return -174;
+//     (void)n; (void)nSz; (void)e; (void)eSz; (void)key; return NOT_COMPILED_IN;
 // }
 // int wc_RsaPrivateKeyDecode(const byte* input, word32* inOutIdx,
 //                            RsaKey* key, word32 inSz) {
-//     (void)input; (void)inOutIdx; (void)key; (void)inSz; return -174;
+//     (void)input; (void)inOutIdx; (void)key; (void)inSz; return NOT_COMPILED_IN;
 // }
 // int wc_MakeRsaKey(RsaKey* key, int size, long e, WC_RNG* rng) {
-//     (void)key; (void)size; (void)e; (void)rng; return -174;
+//     (void)key; (void)size; (void)e; (void)rng; return NOT_COMPILED_IN;
 // }
 // int wc_RsaFlattenPublicKey(RsaKey* key, byte* a, word32* aSz,
 //                            byte* b, word32* bSz) {
-//     (void)key; (void)a; (void)aSz; (void)b; (void)bSz; return -174;
+//     (void)key; (void)a; (void)aSz; (void)b; (void)bSz; return NOT_COMPILED_IN;
 // }
 // int wc_RsaSSL_Sign(const byte* in, word32 inLen, byte* out, word32 outLen,
 //                    RsaKey* key, WC_RNG* rng) {
 //     (void)in; (void)inLen; (void)out; (void)outLen; (void)key; (void)rng;
-//     return -174;
+//     return NOT_COMPILED_IN;
 // }
 // int wc_RsaSSL_Verify(const byte* in, word32 inLen, byte* out, word32 outLen,
 //                      RsaKey* key) {
-//     (void)in; (void)inLen; (void)out; (void)outLen; (void)key; return -174;
+//     (void)in; (void)inLen; (void)out; (void)outLen; (void)key; return NOT_COMPILED_IN;
 // }
 // #endif
 // #if defined(NO_ASN) && defined(NO_DH) && !defined(HAVE_ECC)
-// int wc_HashGetOID(enum wc_HashType hash_type) { (void)hash_type; return -174; }
+// int wc_HashGetOID(enum wc_HashType hash_type) { (void)hash_type; return NOT_COMPILED_IN; }
 // #endif
 // #ifdef NO_HASH_WRAPPER
-// int wc_HashGetDigestSize(enum wc_HashType hash_type) { (void)hash_type; return -174; }
+// int wc_HashGetDigestSize(enum wc_HashType hash_type) { (void)hash_type; return NOT_COMPILED_IN; }
 // #endif
 // #if !defined(NO_RSA) && !defined(WOLFSSL_KEY_GEN)
 // int wc_MakeRsaKey(RsaKey* key, int size, long e, WC_RNG* rng) {
-//     (void)key; (void)size; (void)e; (void)rng; return -174;
+//     (void)key; (void)size; (void)e; (void)rng; return NOT_COMPILED_IN;
 // }
 // #endif
 // #if !defined(WC_RSA_PSS) || defined(NO_RSA)
@@ -76,14 +76,14 @@ package wolfSSL
 //                           int hash, int mgf, RsaKey* key) {
 //     (void)in; (void)inLen; (void)out; (void)outLen;
 //     (void)digest; (void)digestLen; (void)hash; (void)mgf; (void)key;
-//     return -174;
+//     return NOT_COMPILED_IN;
 // }
 // int wc_RsaPSS_Sign_ex(const byte* in, word32 inLen, byte* out,
 //                       word32 outLen, int hash, int mgf, int saltLen,
 //                       RsaKey* key, WC_RNG* rng) {
 //     (void)in; (void)inLen; (void)out; (void)outLen;
 //     (void)hash; (void)mgf; (void)saltLen; (void)key; (void)rng;
-//     return -174;
+//     return NOT_COMPILED_IN;
 // }
 // #endif
 import "C"

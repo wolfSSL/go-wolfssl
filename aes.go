@@ -24,6 +24,7 @@ package wolfSSL
 // #cgo LDFLAGS: -L/usr/local/lib -lwolfssl -lm
 // #include <wolfssl/options.h>
 // #include <wolfssl/wolfcrypt/types.h>
+// #include <wolfssl/wolfcrypt/error-crypt.h>
 // #include <wolfssl/wolfcrypt/aes.h>
 // #include <wolfssl/wolfcrypt/pwdbased.h>
 // #ifdef NO_AES
@@ -36,35 +37,35 @@ package wolfSSL
 // #define AES_DECRYPTION   1
 // typedef struct Aes {} Aes;
 // int wc_AesInit(Aes* aes, void* heap, int devid) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // void wc_AesFree(Aes* aes) {
 //      return;
 // }
 // int wc_AesSetKey(Aes* aes, const byte* key, word32 len,
 //                 const byte* iv, int dir) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // int wc_AesCbcEncrypt(Aes* aes, byte* out, const byte* in, word32 sz) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // int wc_AesCbcDecrypt(Aes* aes, byte* out, const byte* in, word32 sz) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // int wc_AesGcmSetKey(Aes* aes, const byte* key, word32 len) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // int wc_AesGcmEncrypt(Aes* aes, byte* out, const byte* in, word32 sz,
 //                      const byte* iv, word32 ivSz,
 //                      byte* authTag, word32 authTagSz,
 //                      const byte* authIn, word32 authInSz) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // int wc_AesGcmDecrypt(Aes* aes, byte* out, const byte* in, word32 sz,
 //                      const byte* iv, word32 ivSz,
 //                      const byte* authTag, word32 authTagSz,
 //                      const byte* authIn, word32 authInSz) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // Aes* wc_AesAllocAligned(void) { return NULL; }
 // void wc_AesFreeAllocAligned(Aes* ptr) { (void)ptr; }
@@ -93,27 +94,27 @@ package wolfSSL
 // #endif
 // #if !defined(NO_AES) && !defined(HAVE_AES_CBC)
 // int wc_AesCbcEncrypt(Aes* aes, byte* out, const byte* in, word32 sz) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // int wc_AesCbcDecrypt(Aes* aes, byte* out, const byte* in, word32 sz) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // #endif
 // #if !defined(NO_AES) && !defined(HAVE_AESGCM)
 // int wc_AesGcmSetKey(Aes* aes, const byte* key, word32 len) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // int wc_AesGcmEncrypt(Aes* aes, byte* out, const byte* in, word32 sz,
 //                      const byte* iv, word32 ivSz,
 //                      byte* authTag, word32 authTagSz,
 //                      const byte* authIn, word32 authInSz) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // int wc_AesGcmDecrypt(Aes* aes, byte* out, const byte* in, word32 sz,
 //                      const byte* iv, word32 ivSz,
 //                      const byte* authTag, word32 authTagSz,
 //                      const byte* authIn, word32 authInSz) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // #endif
 // /* unlock/op/lock must stay inside one cgo call; see fips.go */

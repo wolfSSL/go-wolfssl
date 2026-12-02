@@ -21,17 +21,18 @@
 package wolfSSL
 
 // #include <wolfssl/options.h>
+// #include <wolfssl/wolfcrypt/error-crypt.h>
 // #include <wolfssl/wolfcrypt/random.h>
 // #ifdef WC_NO_RNG
 // typedef struct WC_RNG {} WC_RNG;
 // int wc_InitRng(WC_RNG* rng) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // int wc_FreeRng(WC_RNG* rng) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // int wc_RNG_GenerateBlock(WC_RNG* rng, byte* b, word32 sz) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 // }
 // WC_RNG* wc_rng_new(byte* nonce, word32 nonceSz, void* heap) {
 //      (void)nonce; (void)nonceSz; (void)heap;

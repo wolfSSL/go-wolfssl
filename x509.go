@@ -37,29 +37,29 @@ package wolfSSL
 // typedef struct WOLFSSL_STACK {} WOLFSSL_STACK;
 // static WOLFSSL_X509_STORE* X509_STORE_new(void) { return NULL; }
 // static void X509_STORE_free(WOLFSSL_X509_STORE* s) { (void)s; }
-// static int X509_STORE_load_locations(WOLFSSL_X509_STORE* s, const char* file, const char* path) { return -174; }
+// static int X509_STORE_load_locations(WOLFSSL_X509_STORE* s, const char* file, const char* path) { return NOT_COMPILED_IN; }
 // static WOLFSSL_STACK* sk_X509_new_null(void) { return NULL; }
-// static int sk_X509_push(WOLFSSL_STACK* sk, WOLFSSL_X509* cert) { return -174; }
+// static int sk_X509_push(WOLFSSL_STACK* sk, WOLFSSL_X509* cert) { return NOT_COMPILED_IN; }
 // static void sk_X509_free(WOLFSSL_STACK* sk) { (void)sk; }
 // static WOLFSSL_X509_STORE_CTX* X509_STORE_CTX_new(void) { return NULL; }
 // static void X509_STORE_CTX_free(WOLFSSL_X509_STORE_CTX* ctx) { (void)ctx; }
 // static int X509_STORE_CTX_init(WOLFSSL_X509_STORE_CTX* ctx, WOLFSSL_X509_STORE* store,
-//                                 WOLFSSL_X509* cert, WOLFSSL_STACK* chain) { return -174; }
-// static int X509_verify_cert(WOLFSSL_X509_STORE_CTX* ctx) { return -174; }
-// static int X509_STORE_add_cert(WOLFSSL_X509_STORE* store, WOLFSSL_X509* x509) { return -174; }
+//                                 WOLFSSL_X509* cert, WOLFSSL_STACK* chain) { return NOT_COMPILED_IN; }
+// static int X509_verify_cert(WOLFSSL_X509_STORE_CTX* ctx) { return NOT_COMPILED_IN; }
+// static int X509_STORE_add_cert(WOLFSSL_X509_STORE* store, WOLFSSL_X509* x509) { return NOT_COMPILED_IN; }
 // static WOLFSSL_X509* wolfSSL_X509_load_certificate_buffer(const unsigned char* buff, int sz, int type) { return NULL; }
-// static int wolfSSL_X509_get_pubkey_buffer(WOLFSSL_X509* x509, unsigned char* buf, int* bufSz) { return -174; }
+// static int wolfSSL_X509_get_pubkey_buffer(WOLFSSL_X509* x509, unsigned char* buf, int* bufSz) { return NOT_COMPILED_IN; }
 // typedef struct WOLFSSL_BIO {} WOLFSSL_BIO;
 // static WOLFSSL_BIO* wolfSSL_BIO_new_mem_buf(const void* buf, int len) { return NULL; }
-// static int wolfSSL_BIO_free(WOLFSSL_BIO* bio) { return -174; }
+// static int wolfSSL_BIO_free(WOLFSSL_BIO* bio) { return NOT_COMPILED_IN; }
 // extern void wolfSSL_X509_free(WOLFSSL_X509* x509);
 // extern void wolfSSL_OPENSSL_free(void* p);
 // static void wolfSSL_X509_dummy_padding(void) {}
 // static WOLFSSL_ASN1_OBJECT* wolfSSL_d2i_ASN1_OBJECT(WOLFSSL_ASN1_OBJECT** a, const unsigned char** der, long length) { return NULL; }
-// int wolfSSL_ASN1_get_object(const unsigned char** in, long* objLen, int* tag, int* cls, long inLen) { return -174; }
+// int wolfSSL_ASN1_get_object(const unsigned char** in, long* objLen, int* tag, int* cls, long inLen) { return NOT_COMPILED_IN; }
 // static void wolfSSL_ASN1_OBJECT_free(WOLFSSL_ASN1_OBJECT* obj) { (void)obj; }
 // static WOLFSSL_ASN1_OBJECT* wolfSSL_OBJ_txt2obj(const char* s, int no_name) { return NULL; }
-// static int wolfSSL_OBJ_cmp(const WOLFSSL_ASN1_OBJECT* a, const WOLFSSL_ASN1_OBJECT* b) { return -174; }
+// static int wolfSSL_OBJ_cmp(const WOLFSSL_ASN1_OBJECT* a, const WOLFSSL_ASN1_OBJECT* b) { return NOT_COMPILED_IN; }
 // #endif
 // /* Helper to fetch the ASN1_TIME-printed string for NotBefore/NotAfter via
 //  * a temporary BIO. Returns length written (<= outSz) or 0 on error. */
@@ -117,6 +117,11 @@ package wolfSSL
 // static int wolfx509_asn1_time_print(const WOLFSSL_ASN1_TIME* t, char* out, int outSz) { (void)t; (void)out; (void)outSz; return 0; }
 // char* wolfSSL_X509_NAME_oneline(WOLFSSL_X509_NAME* name, char* in, int sz) { (void)name; (void)in; (void)sz; return NULL; }
 // static int wolfx509_name_get_text_by_nid(WOLFSSL_X509_NAME* name, int nid, char* out, int outSz) { (void)name; (void)nid; (void)out; (void)outSz; return 0; }
+// /* asn.h has no NID_* without OPENSSL_EXTRA; the stub above ignores them. */
+// #define NID_commonName             14
+// #define NID_countryName            6
+// #define NID_organizationName       10
+// #define NID_organizationalUnitName 11
 // char* wolfSSL_X509_get_subjectCN(WOLFSSL_X509* x) { (void)x; return NULL; }
 // static int wolfx509_get_serial_bytes(WOLFSSL_X509* x, unsigned char* out, int outSz) { (void)x; (void)out; (void)outSz; return 0; }
 // static int wolfx509_get_authority_key_id(WOLFSSL_X509* x, unsigned char* out, int outSz) { (void)x; (void)out; (void)outSz; return 0; }
@@ -142,11 +147,11 @@ package wolfSSL
 // #endif
 // #ifndef OPENSSL_EXTRA
 // int wolfSSL_i2d_X509(WOLFSSL_X509* x509, unsigned char** out) {
-//     (void)x509; (void)out; return -174;
+//     (void)x509; (void)out; return NOT_COMPILED_IN;
 // }
 // #endif
 // #if !defined(OPENSSL_EXTRA) && !defined(OPENSSL_EXTRA_X509_SMALL)
-// static int wolfSSL_X509_up_ref(WOLFSSL_X509* x509) { (void)x509; return -174; }
+// static int wolfSSL_X509_up_ref(WOLFSSL_X509* x509) { (void)x509; return NOT_COMPILED_IN; }
 // #endif
 // #if !defined(OPENSSL_EXTRA) && !defined(OPENSSL_EXTRA_X509_SMALL) && \
 //     !defined(HAVE_WEBSERVER) && !defined(HAVE_MEMCACHED)
@@ -440,12 +445,12 @@ func WolfSSL_X509_NAME_get_text_by_NID(name *WOLFSSL_X509_NAME, nid int) string 
 	return string(buf[:got])
 }
 
-// NIDs we need. Values from wolfSSL's oid_sum.h / objects.h.
+// NIDs we need, taken from wolfssl/wolfcrypt/asn.h.
 const (
-	NID_commonName     = 13
-	NID_countryName    = 14
-	NID_organizationName = 17
-	NID_organizationalUnitName = 18
+	NID_commonName             = C.NID_commonName
+	NID_countryName            = C.NID_countryName
+	NID_organizationName       = C.NID_organizationName
+	NID_organizationalUnitName = C.NID_organizationalUnitName
 )
 
 // WolfSSL_X509_get_subjectCN returns the CN from the cert subject, or "".

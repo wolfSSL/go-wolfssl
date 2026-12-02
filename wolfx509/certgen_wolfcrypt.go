@@ -41,14 +41,14 @@ package wolfx509
 // static int wc_MakeCertReq(Cert* cert, byte* derBuffer, word32 derSz,
 //                            RsaKey* rsaKey, ecc_key* eccKey) {
 //     (void)cert; (void)derBuffer; (void)derSz; (void)rsaKey; (void)eccKey;
-//     return -174;
+//     return NOT_COMPILED_IN;
 // }
 // #endif
 // #ifndef WOLFSSL_ACME_OID
 // static int wc_SetAcmeIdentifierExt(Cert* cert, const byte* keyAuth,
 //                                     word32 keyAuthSz) {
 //     (void)cert; (void)keyAuth; (void)keyAuthSz;
-//     return -174;
+//     return NOT_COMPILED_IN;
 // }
 // #endif
 //

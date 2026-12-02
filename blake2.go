@@ -21,6 +21,7 @@
 package wolfSSL
 
 // #include <wolfssl/options.h>
+// #include <wolfssl/wolfcrypt/error-crypt.h>
 // #include <wolfssl/wolfcrypt/hash.h>
 // #include <wolfssl/wolfcrypt/blake2.h>
 // #ifndef HAVE_BLAKE2S
@@ -29,16 +30,16 @@ package wolfSSL
 //      return;
 // }
 // int wc_InitBlake2s(Blake2s* b, word32 digestSz) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_InitBlake2s_WithKey(Blake2s* b, word32 digestSz, byte *key, word32 keylen) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_Blake2sUpdate(Blake2s* b2s, byte* data, word32 sz) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_Blake2sFinal(Blake2s* b2s, byte* data, word32 reqSz) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // #endif
 import "C"

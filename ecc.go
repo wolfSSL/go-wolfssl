@@ -22,6 +22,7 @@ package wolfSSL
 
 // #include <stdlib.h>
 // #include <wolfssl/options.h>
+// #include <wolfssl/wolfcrypt/error-crypt.h>
 // #include <wolfssl/wolfcrypt/ecc.h>
 // #include <wolfssl/wolfcrypt/asn_public.h>
 // #include <wolfssl/wolfcrypt/random.h>
@@ -31,75 +32,75 @@ package wolfSSL
 // typedef struct ecc_key {} ecc_key;
 // typedef struct ecc_point {} ecc_point;
 // int wc_ecc_init(ecc_key *key) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_ecc_free(ecc_key *key) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_ecc_make_key(WC_RNG* rng, int keysize, ecc_key* key) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_ecc_make_pub(ecc_key* key, ecc_point* pubOut) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_ecc_set_rng(ecc_key* key, WC_RNG* rng) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_ecc_export_private_only(ecc_key* key, byte* out, word32* outLen) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_ecc_export_x963_ex(ecc_key* key, byte* out, word32* outLen,
 //                           int compressed) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_ecc_import_private_key_ex(const byte* priv, word32 privSz,
 //                                  const byte* pub, word32 pubSz,
 //                                  ecc_key* key, int curve_id) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_ecc_import_x963_ex(const byte* in, word32 inLen, ecc_key* key,
 //                           int curve_id) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_ecc_sign_hash(const byte* in, word32 inlen, byte* out, word32 *outlen,
 //                      WC_RNG* rng, ecc_key* key) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_ecc_verify_hash(const byte* sig, word32 siglen, const byte* hash,
 //                        word32 hashlen, int* res, ecc_key* key) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_EccPublicKeyDecode(const byte* input, word32* inOutIdx,
 //                        ecc_key* key, word32 inSz) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_ecc_check_key(ecc_key* key) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_ecc_shared_secret(ecc_key* private_key, ecc_key* public_key,
 //                          byte* out, word32* outlen) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_ecc_export_public_raw(ecc_key* key, byte* qx, word32* qxLen,
 //                              byte* qy, word32* qyLen) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_EccPrivateKeyDecode(const byte* input, word32* inOutIdx,
 //                            ecc_key* key, word32 inSz) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_EccKeyToDer(ecc_key* key, byte* output, word32 inLen) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_EccPrivateKeyToDer(ecc_key* key, byte* output, word32 inLen) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_EccKeyToPKCS8(ecc_key* key, byte* output, word32* outLen) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // int wc_EccPublicKeyToDer(ecc_key* key, byte* output, word32 inLen,
 //                          int with_AlgCurve) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // #endif
 //
@@ -126,7 +127,7 @@ package wolfSSL
 // }
 // #else
 // static int wc_ecc_negate_private(ecc_key* key) {
-//     (void)key; return -174;
+//     (void)key; return NOT_COMPILED_IN;
 // }
 // #endif
 // /* unlock/op/lock must stay inside one cgo call; see fips.go */

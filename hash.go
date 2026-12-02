@@ -21,35 +21,36 @@
 package wolfSSL
 
 // #include <wolfssl/options.h>
+// #include <wolfssl/wolfcrypt/error-crypt.h>
 // #include <wolfssl/wolfcrypt/hash.h>
 // #ifdef NO_MD5
 // #define WC_MD5_DIGEST_SIZE 1
 // int wc_Md5Hash(const byte* data, word32 len, byte* hash) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // #endif
 // #ifdef NO_SHA
 // #define WC_SHA_DIGEST_SIZE 1
 // int wc_ShaHash(const byte* data, word32 len, byte* hash) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // #endif
 // #ifdef NO_SHA256
 // #define WC_SHA256_DIGEST_SIZE 1
 // int wc_Sha256Hash(const byte* data, word32 len, byte* hash) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // #endif
 // #ifndef WOLFSSL_SHA384
 // #define WC_SHA384_DIGEST_SIZE 1
 // int wc_Sha384Hash(const byte* data, word32 len, byte* hash) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // #endif
 // #ifndef WOLFSSL_SHA512
 // #define WC_SHA512_DIGEST_SIZE 1
 // int wc_Sha512Hash(const byte* data, word32 len, byte* hash) {
-//      return -174;
+//      return NOT_COMPILED_IN;
 //  }
 // #endif
 import "C"

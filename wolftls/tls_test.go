@@ -40,6 +40,8 @@ import (
 	"sync"
 	"testing"
 	"time"
+
+	wolfSSL "github.com/wolfssl/go-wolfssl"
 )
 
 func certPath(name string) string {
@@ -1054,6 +1056,89 @@ func TestALPN(t *testing.T) {
 		t.Fatalf("server ALPN: got %q, want %q", serverProto, "h2")
 	}
 	t.Logf("ALPN negotiated: client=%q server=%q", clientProto, serverProto)
+}
+
+// TestALPNMismatch checks that a handshake with no common ALPN protocol
+// fails with a fatal no_application_protocol alert, as RFC 7301 section 3.2
+// requires. The "h2 server, http/1.1 client" case is included on purpose:
+// crypto/tls lets that pair connect without ALPN, but wolftls follows the RFC.
+func TestALPNMismatch(t *testing.T) {
+	certPEM := loadFile(t, certPath("server-cert.pem"))
+	keyPEM := loadFile(t, certPath("server-key.pem"))
+
+	tests := []struct {
+		name         string
+		serverProtos []string
+		clientProtos []string
+	}{
+		{"no overlap", []string{"h2"}, []string{"spdy/3.1"}},
+		{"h2 server, http/1.1 client", []string{"h2"}, []string{"http/1.1"}},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			serverConfig := &Config{
+				Certificates: []Certificate{{
+					CertPEM: certPEM,
+					KeyPEM:  keyPEM,
+				}},
+				NextProtos: tc.serverProtos,
+			}
+
+			clientConfig := &Config{
+				ServerName:         "localhost",
+				InsecureSkipVerify: true,
+				NextProtos:         tc.clientProtos,
+			}
+
+			ln, err := net.Listen("tcp", "127.0.0.1:0")
+			if err != nil {
+				t.Fatalf("listen: %v", err)
+			}
+			defer ln.Close()
+
+			errc := make(chan error, 1)
+			go func() {
+				conn, err := ln.Accept()
+				if err != nil {
+					errc <- err
+					return
+				}
+				tlsConn := Server(conn, serverConfig)
+				defer tlsConn.Close()
+				errc <- tlsConn.Handshake()
+			}()
+
+			conn, err := net.Dial("tcp", ln.Addr().String())
+			if err != nil {
+				t.Fatalf("dial: %v", err)
+			}
+			tlsConn := Client(conn, clientConfig)
+			defer tlsConn.Close()
+
+			clientErr := tlsConn.Handshake()
+			serverErr := <-errc
+
+			for _, err := range []error{clientErr, serverErr} {
+				if err != nil && strings.Contains(err.Error(), "failed to set ALPN") {
+					t.Skip("wolfSSL built without HAVE_ALPN")
+				}
+			}
+
+			// The server detects the mismatch and sends the alert; the
+			// client only sees that it received a fatal alert.
+			wantServer := fmt.Sprintf("(%d)", wolfSSL.UNKNOWN_ALPN_PROTOCOL_NAME_E)
+			if serverErr == nil || !strings.Contains(serverErr.Error(), wantServer) {
+				t.Errorf("server: got %v, want ALPN mismatch error %s", serverErr, wantServer)
+			}
+			if clientErr == nil {
+				t.Errorf("client handshake succeeded despite ALPN mismatch (proto=%q)",
+					tlsConn.ConnectionState().NegotiatedProtocol)
+			} else if !strings.Contains(clientErr.Error(), "handshake failed") {
+				t.Errorf("client: got %v, want a handshake failure", clientErr)
+			}
+		})
+	}
 }
 
 func TestDial(t *testing.T) {

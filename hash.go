@@ -65,6 +65,7 @@ const WC_SHA384_DIGEST_SIZE = int(C.WC_SHA384_DIGEST_SIZE)
 const WC_SHA512_DIGEST_SIZE = int(C.WC_SHA512_DIGEST_SIZE)
 
 const WC_SHA256 = int(C.WC_SHA256)
+const WC_SHA384 = int(C.WC_SHA384)
 
 func Wc_Md5Hash(input []byte, inputSz int, output []byte) int {
     if inputSz < 0 || inputSz > len(input) { return BAD_FUNC_ARG }
